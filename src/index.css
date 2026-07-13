@@ -1,0 +1,176 @@
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "tailwindcss";
+
+/*
+ * Design-Tokens – ruhig & minimal.
+ * Akzent "Enzian": gedecktes Stahlblau, bewusst kein TUM-Blau.
+ */
+:root {
+  --paper: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #eef0f3;
+  --ink: #22262b;
+  --graphite: #66707c;
+  --line: #e4e7eb;
+  --accent: #3d5a80;
+  --accent-ink: #ffffff;
+  --accent-soft: #eaf0f6;
+  --warn: #b45309;
+  --warn-soft: #f7efe2;
+  --ok: #1f7a55;
+  --ok-soft: #e6f2ec;
+  --danger: #b3403a;
+  --danger-soft: #f9eceb;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #15171b;
+  --surface: #1d2126;
+  --surface-2: #262b31;
+  --ink: #e7eaee;
+  --graphite: #9aa3ad;
+  --line: #2a2f36;
+  --accent: #8faace;
+  --accent-ink: #15171b;
+  --accent-soft: #232b36;
+  --warn: #d9913f;
+  --warn-soft: #2e2618;
+  --ok: #4e9f7e;
+  --ok-soft: #1b2a23;
+  --danger: #cd6e68;
+  --danger-soft: #2e1d1c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+  font-size: 14px;
+  overscroll-behavior: none;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Sanftes Einblenden beim Viewwechsel */
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.view-in {
+  animation: view-in 180ms ease-out;
+}
+
+/* Karten */
+.card {
+  @apply bg-surface border border-line rounded-lg;
+}
+
+/* Eyebrow-Label über Kartentiteln */
+.eyebrow {
+  @apply text-[11px] font-medium uppercase tracking-[0.08em] text-graphite;
+}
+
+/* Chat-Markdown minimal */
+.chat-content p {
+  margin: 0 0 0.5em;
+}
+.chat-content p:last-child {
+  margin-bottom: 0;
+}
+.chat-content ul,
+.chat-content ol {
+  margin: 0.25em 0 0.5em;
+  padding-left: 1.25em;
+}
+.chat-content ul {
+  list-style: disc;
+}
+.chat-content ol {
+  list-style: decimal;
+}
+.chat-content code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface-2);
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+}
+.chat-content pre {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6em 0.8em;
+  overflow-x: auto;
+  margin: 0.5em 0;
+}
+.chat-content pre code {
+  background: transparent;
+  padding: 0;
+}
+.chat-content strong {
+  font-weight: 600;
+}
